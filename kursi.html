@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilih Kursi Studio &mdash; RianTix</title>
+  <link rel="stylesheet" href="css/rian_style.css" />
+</head>
+<body class="rian_body">
+  <header id="rian_header">
+    <div class="rian_topbar">
+      <div class="rian_topbar_inner">
+        <div class="rian_city_pill">
+          <span>Lokasi Bioskop:</span>
+          <select class="rian_city_select" aria-label="Pilih Kota Bioskop">
+            <option value="Tasikmalaya">Tasikmalaya</option>
+            <option value="Bandung">Bandung</option>
+            <option value="Jakarta">Jakarta</option>
+          </select>
+        </div>
+        <div>UTS Pemrograman Web &bull; Rian Nugraha (2503010101)</div>
+      </div>
+    </div>
+    <nav class="rian_navbar" aria-label="Navigasi Utama RianTix">
+      <a href="index.html" class="rian_brand">
+        <div class="rian_brand_mark">RT</div>
+        <div class="rian_brand_text_wrap">
+          <span class="rian_brand_name">Rian<span>Tix</span></span>
+          <span class="rian_brand_tagline">Cinema Ticketing Network</span>
+        </div>
+      </a>
+      <button type="button" id="rian_nav_toggle" class="rian_nav_toggle" aria-label="Toggle Menu">&#9776; Menu</button>
+      <ul id="rian_nav_menu" class="rian_menu">
+        <li><a href="index.html" class="rian_menu_link">Beranda</a></li>
+        <li><a href="jadwal.html" class="rian_menu_link">Jadwal Tayang</a></li>
+        <li><a href="kursi.html" class="rian_menu_link rian_active">Pilih Kursi</a></li>
+        <li><a href="tiket.html" class="rian_menu_link">Tiket Saya <span class="rian_ticket_badge">0</span></a></li>
+        <li><a href="promo.html" class="rian_menu_link">Promo</a></li>
+        <li><a href="tentang.html" class="rian_menu_link">Tentang</a></li>
+        <li><a href="kontak.html" class="rian_menu_link">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="rian_main">
+    <section class="rian_page_header">
+      <div class="rian_container">
+        <span class="rian_page_eyebrow">HALAMAN 3 &bull; AUDITORIUM SEAT MAP</span>
+        <h1 class="rian_page_title">Pilih Kursi Studio</h1>
+        <p class="rian_page_desc">
+          Klik nomor kursi yang tersedia untuk menandai pilihan Anda (maksimal 6 kursi per transaksi).
+        </p>
+      </div>
+    </section>
+
+    <section class="rian_section">
+      <div class="rian_container">
+        <div class="rian_seat_layout">
+          <div class="rian_auditorium_card">
+            <div class="rian_screen_curve">Layar Bioskop (Screen)</div>
+            <div class="rian_seat_scroll">
+              <div id="rian_seat_grid"></div>
+            </div>
+            <div class="rian_seat_legend">
+              <span class="rian_legend_item"><i class="rian_legend_box" style="background: var(--rian-seat-avail); border: 1px solid #354359;"></i> Tersedia</span>
+              <span class="rian_legend_item"><i class="rian_legend_box" style="background: var(--rian-seat-selected);"></i> Pilihanmu</span>
+              <span class="rian_legend_item"><i class="rian_legend_box" style="background: var(--rian-seat-booked); border: 1px solid #5b2e35;"></i> Terisi</span>
+            </div>
+          </div>
+
+          <aside class="rian_summary_card">
+            <span class="rian_pill_gold">RINGKASAN TRANSAKSI</span>
+            <h2 id="rian_sum_movie" style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.25rem;">Memuat Film...</h2>
+            <p id="rian_sum_cinema" style="font-size: 0.85rem; color: var(--rian-gold); font-weight: 600;">TASIK XXI</p>
+            <p id="rian_sum_date" style="font-size: 0.82rem; color: var(--rian-text-secondary); margin-bottom: 1rem;">Kamis, 26 Nov 2026</p>
+
+            <div class="rian_summary_row"><span>Harga per Tiket</span><strong id="rian_sum_unit_price">Rp40.000</strong></div>
+            <div class="rian_summary_row"><span>Kursi Dipilih</span><strong id="rian_sum_seats">Belum dipilih</strong></div>
+            <div class="rian_summary_row"><span>Subtotal Tiket</span><strong id="rian_sum_subtotal">Rp0</strong></div>
+            <div class="rian_summary_row"><span>Biaya Layanan m.tix</span><strong id="rian_sum_fee">Rp0</strong></div>
+            <div class="rian_summary_row"><span>Potongan Voucher</span><strong id="rian_sum_discount" style="color: var(--rian-teal);">-Rp0</strong></div>
+
+            <div style="margin: 0.85rem 0; display: flex; gap: 0.5rem;">
+              <input type="text" id="rian_promo_input" class="rian_input" style="flex: 1;" placeholder="Kode promo (mis: RIANTIX20)" />
+              <button type="button" id="rian_apply_promo_btn" class="rian_btn rian_btn_secondary">Pakai</button>
+            </div>
+
+            <div class="rian_summary_row rian_summary_total">
+              <span>Total Bayar</span>
+              <span id="rian_sum_total">Rp0</span>
+            </div>
+
+            <button type="button" id="rian_checkout_btn" class="rian_btn rian_btn_primary rian_btn_full" style="margin-top: 1rem;">
+              Konfirmasi &amp; Terbitkan E-Ticket
+            </button>
+            <div id="rian_seat_alert" class="rian_alert" role="alert"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="rian_footer">
+    <div class="rian_container">
+      <div class="rian_footer_grid">
+        <div>
+          <div class="rian_brand_name" style="margin-bottom: 0.5rem;">Rian<span>Tix</span></div>
+          <p style="font-size: 0.86rem; color: var(--rian-text-secondary); max-width: 440px;">
+            Platform simulasi pemesanan tiket bioskop bergaya m.tix yang dibangun murni menggunakan HTML5, CSS3, dan Vanilla JavaScript
+            oleh <strong>Rian Nugraha</strong> (NIM: <strong>2503010101</strong>) untuk UTS Pemrograman Web Tahun Akademik 2026/2027.
+          </p>
+        </div>
+        <div>
+          <h4 class="rian_footer_title">Pemesanan Tiket</h4>
+          <ul class="rian_footer_list">
+            <li><a href="index.html">Now Playing &amp; Upcoming</a></li>
+            <li><a href="jadwal.html">Jadwal Bioskop XXI</a></li>
+            <li><a href="kursi.html">Pilih Kursi Studio</a></li>
+            <li><a href="tiket.html">E-Ticket Saya</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="rian_footer_title">Informasi &amp; Layanan</h4>
+          <ul class="rian_footer_list">
+            <li><a href="promo.html">Promo &amp; Voucher</a></li>
+            <li><a href="tentang.html">Tentang Pengembang</a></li>
+            <li><a href="kontak.html">Hubungi Kami</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rian_footer_bottom">
+        <span>&copy; 2026 RianTix &mdash; Rian Nugraha (NIM: 2503010101). Seluruh hak cipta dilindungi.</span>
+        <span>Prefix CSS: <code>rian_</code> &bull; 7 Halaman Terintegrasi</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/rian_script.js"></script>
+</body>
+</html>

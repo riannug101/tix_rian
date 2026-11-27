@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" width="600" height="240">
+  <defs>
+    <linearGradient id="gp_promo-tasikxxi10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="240" rx="16" fill="url(#gp_promo-tasikxxi10)" />
+  <circle cx="520" cy="40" r="90" fill="#ffffff" fill-opacity="0.1" />
+  <text x="36" y="75" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2">VOUCHER RESMI RIANTIX</text>
+  <text x="36" y="128" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="900">SPESIAL TASIK XXI</text>
+  <text x="36" y="168" fill="#f3f6fa" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600">Kode: TASIKXXI10 • Potongan Rp10.000</text>
+</svg>

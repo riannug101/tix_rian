@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiket Saya (E-Ticket) &mdash; RianTix</title>
+  <link rel="stylesheet" href="css/rian_style.css" />
+</head>
+<body class="rian_body">
+  <header id="rian_header">
+    <div class="rian_topbar">
+      <div class="rian_topbar_inner">
+        <div class="rian_city_pill">
+          <span>Lokasi Bioskop:</span>
+          <select class="rian_city_select" aria-label="Pilih Kota Bioskop">
+            <option value="Tasikmalaya">Tasikmalaya</option>
+            <option value="Bandung">Bandung</option>
+            <option value="Jakarta">Jakarta</option>
+          </select>
+        </div>
+        <div>UTS Pemrograman Web &bull; Rian Nugraha (2503010101)</div>
+      </div>
+    </div>
+    <nav class="rian_navbar" aria-label="Navigasi Utama RianTix">
+      <a href="index.html" class="rian_brand">
+        <div class="rian_brand_mark">RT</div>
+        <div class="rian_brand_text_wrap">
+          <span class="rian_brand_name">Rian<span>Tix</span></span>
+          <span class="rian_brand_tagline">Cinema Ticketing Network</span>
+        </div>
+      </a>
+      <button type="button" id="rian_nav_toggle" class="rian_nav_toggle" aria-label="Toggle Menu">&#9776; Menu</button>
+      <ul id="rian_nav_menu" class="rian_menu">
+        <li><a href="index.html" class="rian_menu_link">Beranda</a></li>
+        <li><a href="jadwal.html" class="rian_menu_link">Jadwal Tayang</a></li>
+        <li><a href="kursi.html" class="rian_menu_link">Pilih Kursi</a></li>
+        <li><a href="tiket.html" class="rian_menu_link rian_active">Tiket Saya <span class="rian_ticket_badge">0</span></a></li>
+        <li><a href="promo.html" class="rian_menu_link">Promo</a></li>
+        <li><a href="tentang.html" class="rian_menu_link">Tentang</a></li>
+        <li><a href="kontak.html" class="rian_menu_link">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="rian_main">
+    <section class="rian_page_header">
+      <div class="rian_container">
+        <span class="rian_page_eyebrow">HALAMAN 4 &bull; E-TICKET &amp; RIWAYAT</span>
+        <h1 class="rian_page_title">Tiket Saya</h1>
+        <p class="rian_page_desc">
+          Daftar e-ticket aktif yang tersimpan di peramban Anda. Tunjukkan kode booking atau QR code saat memasuki studio.
+        </p>
+      </div>
+    </section>
+
+    <section class="rian_section">
+      <div class="rian_container">
+        <div id="rian_ticket_list" class="rian_ticket_grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="rian_footer">
+    <div class="rian_container">
+      <div class="rian_footer_grid">
+        <div>
+          <div class="rian_brand_name" style="margin-bottom: 0.5rem;">Rian<span>Tix</span></div>
+          <p style="font-size: 0.86rem; color: var(--rian-text-secondary); max-width: 440px;">
+            Platform simulasi pemesanan tiket bioskop bergaya m.tix yang dibangun murni menggunakan HTML5, CSS3, dan Vanilla JavaScript
+            oleh <strong>Rian Nugraha</strong> (NIM: <strong>2503010101</strong>) untuk UTS Pemrograman Web Tahun Akademik 2026/2027.
+          </p>
+        </div>
+        <div>
+          <h4 class="rian_footer_title">Pemesanan Tiket</h4>
+          <ul class="rian_footer_list">
+            <li><a href="index.html">Now Playing &amp; Upcoming</a></li>
+            <li><a href="jadwal.html">Jadwal Bioskop XXI</a></li>
+            <li><a href="kursi.html">Pilih Kursi Studio</a></li>
+            <li><a href="tiket.html">E-Ticket Saya</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="rian_footer_title">Informasi &amp; Layanan</h4>
+          <ul class="rian_footer_list">
+            <li><a href="promo.html">Promo &amp; Voucher</a></li>
+            <li><a href="tentang.html">Tentang Pengembang</a></li>
+            <li><a href="kontak.html">Hubungi Kami</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rian_footer_bottom">
+        <span>&copy; 2026 RianTix &mdash; Rian Nugraha (NIM: 2503010101). Seluruh hak cipta dilindungi.</span>
+        <span>Prefix CSS: <code>rian_</code> &bull; 7 Halaman Terintegrasi</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/rian_script.js"></script>
+</body>
+</html>

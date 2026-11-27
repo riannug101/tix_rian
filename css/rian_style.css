@@ -1,0 +1,1108 @@
+/* ==========================================================================
+   RIANTIX - CINEMA TICKETING PLATFORM (STYLE SHEET)
+   Author  : Rian Nugraha (NIM: 2503010101)
+   Subject : UTS Pemrograman Web 2026/2027
+   Rule    : Seluruh selector ID & Class menggunakan prefix 'rian_'
+   ========================================================================== */
+
+:root {
+  --rian-bg-main: #090c10;
+  --rian-bg-elevated: #11161f;
+  --rian-bg-card: #161d29;
+  --rian-bg-hover: #1e2736;
+  --rian-border: #263142;
+  --rian-text-primary: #f3f6fa;
+  --rian-text-secondary: #9aa7bd;
+  --rian-text-muted: #66758c;
+  --rian-gold: #e5a93c;
+  --rian-gold-hover: #f2ba52;
+  --rian-gold-soft: rgba(229, 169, 60, 0.14);
+  --rian-teal: #18a999;
+  --rian-teal-soft: rgba(24, 169, 153, 0.14);
+  --rian-danger: #e05252;
+  --rian-danger-soft: rgba(224, 82, 82, 0.15);
+  --rian-seat-avail: #232d3f;
+  --rian-seat-booked: #3a2328;
+  --rian-seat-selected: #e5a93c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.rian_body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  background-color: var(--rian-bg-main);
+  color: var(--rian-text-primary);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================== TOP BAR & HEADER ==================== */
+#rian_header {
+  background-color: rgba(9, 12, 16, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rian-border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.rian_topbar {
+  background-color: #05070a;
+  border-bottom: 1px solid #171e29;
+  font-size: 0.78rem;
+  color: var(--rian-text-secondary);
+}
+
+.rian_topbar_inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0.4rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.rian_city_pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--rian-bg-card);
+  border: 1px solid var(--rian-border);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  color: var(--rian-gold);
+  font-weight: 600;
+}
+
+.rian_city_select {
+  background: transparent;
+  border: none;
+  color: var(--rian-text-primary);
+  font-weight: 600;
+  font-size: 0.78rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.rian_city_select option {
+  background: var(--rian-bg-card);
+  color: var(--rian-text-primary);
+}
+
+.rian_navbar {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rian_brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+
+.rian_brand_mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--rian-gold), #b97c16);
+  color: #090c10;
+  font-weight: 900;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -0.5px;
+}
+
+.rian_brand_text_wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.rian_brand_name {
+  color: var(--rian-text-primary);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.rian_brand_name span {
+  color: var(--rian-gold);
+}
+
+.rian_brand_tagline {
+  font-size: 0.7rem;
+  color: var(--rian-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.rian_menu {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.rian_menu_link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  color: var(--rian-text-secondary);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.rian_menu_link:hover {
+  color: var(--rian-text-primary);
+  background-color: var(--rian-bg-hover);
+}
+
+.rian_menu_link.rian_active {
+  color: #090c10;
+  background-color: var(--rian-gold);
+}
+
+.rian_ticket_badge {
+  background: var(--rian-teal);
+  color: #041311;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+}
+
+.rian_menu_link.rian_active .rian_ticket_badge {
+  background: #090c10;
+  color: var(--rian-gold);
+}
+
+.rian_nav_toggle {
+  display: none;
+  background: var(--rian-bg-card);
+  border: 1px solid var(--rian-border);
+  color: var(--rian-text-primary);
+  padding: 0.48rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ==================== LAYOUT & CONTAINERS ==================== */
+.rian_main {
+  flex: 1;
+}
+
+.rian_container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.rian_section {
+  padding: 2.25rem 0;
+}
+
+.rian_page_header {
+  background: var(--rian-bg-elevated);
+  border-bottom: 1px solid var(--rian-border);
+  padding: 1.75rem 0;
+}
+
+.rian_page_eyebrow {
+  display: inline-block;
+  color: var(--rian-gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.rian_page_title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--rian-text-primary);
+}
+
+.rian_page_desc {
+  color: var(--rian-text-secondary);
+  font-size: 0.94rem;
+  margin-top: 0.35rem;
+  max-width: 720px;
+}
+
+/* ==================== SPOTLIGHT BANNER (M.TIX STYLE) ==================== */
+#rian_spotlight {
+  padding: 1.75rem 0 1rem;
+}
+
+.rian_spotlight_grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 1.25rem;
+}
+
+.rian_feature_banner {
+  background: linear-gradient(125deg, #161f2e 0%, #0d121a 60%, #1d1810 100%);
+  border: 1px solid var(--rian-border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.rian_feature_poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.rian_pill_gold {
+  display: inline-block;
+  background: var(--rian-gold-soft);
+  color: var(--rian-gold);
+  border: 1px solid rgba(229, 169, 60, 0.35);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 0.65rem;
+}
+
+.rian_feature_title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.22;
+  margin-bottom: 0.5rem;
+}
+
+.rian_meta_row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--rian-text-secondary);
+  margin-bottom: 0.85rem;
+}
+
+.rian_age_badge {
+  background: #232c3b;
+  color: var(--rian-text-primary);
+  border: 1px solid #364357;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.74rem;
+}
+
+.rian_age_r13 {
+  border-color: #2f80ed;
+  color: #7ab5ff;
+}
+
+.rian_age_d17 {
+  border-color: #e05252;
+  color: #ff8f8f;
+}
+
+.rian_age_su {
+  border-color: #18a999;
+  color: #63e6d7;
+}
+
+.rian_feature_synopsis {
+  color: var(--rian-text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1.15rem;
+}
+
+.rian_promo_sidecard {
+  background: var(--rian-bg-card);
+  border: 1px solid var(--rian-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rian_quick_box {
+  background: var(--rian-bg-elevated);
+  border: 1px solid var(--rian-border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+/* ==================== BUTTONS ==================== */
+.rian_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.rian_btn_primary {
+  background-color: var(--rian-gold);
+  color: #090c10;
+}
+
+.rian_btn_primary:hover {
+  background-color: var(--rian-gold-hover);
+  transform: translateY(-1px);
+}
+
+.rian_btn_secondary {
+  background-color: var(--rian-bg-hover);
+  color: var(--rian-text-primary);
+  border-color: var(--rian-border);
+}
+
+.rian_btn_secondary:hover {
+  border-color: var(--rian-gold);
+  color: var(--rian-gold);
+}
+
+.rian_btn_teal {
+  background-color: var(--rian-teal);
+  color: #041311;
+}
+
+.rian_btn_teal:hover {
+  filter: brightness(1.08);
+}
+
+.rian_btn_danger {
+  background-color: var(--rian-danger-soft);
+  color: #ff8f8f;
+  border-color: rgba(224, 82, 82, 0.35);
+}
+
+.rian_btn_danger:hover {
+  background-color: var(--rian-danger);
+  color: #ffffff;
+}
+
+.rian_btn_full {
+  width: 100%;
+}
+
+/* ==================== FILTER & SEARCH BAR ==================== */
+.rian_toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rian-border);
+}
+
+.rian_tabs {
+  display: inline-flex;
+  background: var(--rian-bg-card);
+  border: 1px solid var(--rian-border);
+  border-radius: 10px;
+  padding: 0.25rem;
+  gap: 0.25rem;
+}
+
+.rian_tab_btn {
+  background: transparent;
+  border: none;
+  color: var(--rian-text-secondary);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rian_tab_btn.rian_active {
+  background: var(--rian-gold);
+  color: #090c10;
+}
+
+.rian_filter_controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.rian_input,
+.rian_select,
+.rian_textarea {
+  background-color: var(--rian-bg-card);
+  border: 1px solid var(--rian-border);
+  color: var(--rian-text-primary);
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.rian_input:focus,
+.rian_select:focus,
+.rian_textarea:focus {
+  border-color: var(--rian-gold);
+}
+
+.rian_textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+/* ==================== MOVIE CARDS GRID ==================== */
+.rian_movie_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.rian_movie_card {
+  background: var(--rian-bg-card);
+  border: 1px solid var(--rian-border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.rian_movie_card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(229, 169, 60, 0.55);
+}
+
+.rian_poster_wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: #0d1219;
+  overflow: hidden;
+}
+
+.rian_poster_overlay_top {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  right: 0.65rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.rian_format_tag {
+  background: rgba(9, 12, 16, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--rian-gold);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.18rem 0.5rem;
+  border-radius: 5px;
+}
+
+.rian_movie_body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.rian_movie_title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--rian-text-primary);
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+
+.rian_movie_sub {
+  font-size: 0.8rem;
+  color: var(--rian-text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.rian_showtime_chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  margin-bottom: 0.85rem;
+}
+
+.rian_time_chip {
+  background: var(--rian-bg-elevated);
+  border: 1px solid var(--rian-border);
+  color: var(--rian-text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.32rem 0.58rem;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.rian_time_chip:hover {
+  background: var(--rian-gold);
+  color: #090c10;
+  border-color: var(--rian-gold);
+}
+
+.rian_release_note {
+  margin-top: auto;
+  background: var(--rian-teal-soft);
+  border: 1px solid rgba(24, 169, 153, 0.3);
+  color: #63e6d7;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.45rem 0.65rem;
+  border-radius: 7px;
+  text-align: center;
+}
+
+/* ==================== JADWAL PAGE ==================== */
+.rian_schedule_filter {
+  background: var(--rian-bg-card);
+  border: 1px solid var(--rian-border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.rian_field_group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.rian_label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--rian-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.rian_schedule_list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.rian_schedule_item {
+  background: var(--rian-bg-card);
+  border: 1px solid var(--rian-border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.rian_schedule_poster {
+  width: 110px;
+  aspect-ratio: 2 / 3;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid var(--rian-border);
+}
+
+.rian_cinema_block {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--rian-border);
+}
+
+.rian_cinema_header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.rian_cinema_name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--rian-gold);
+}
+
+.rian_price_tag {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--rian-text-primary);
+  background: var(--rian-bg-elevated);
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--rian-border);
+}
+
+/* ==================== SEAT MAP (KURSI.HTML) ==================== */
+.rian_seat_layout {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.rian_auditorium_card {
+  background: var(--rian-bg-card);
+  border: 1px solid var(--rian-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.rian_screen_curve {
+  width: 82%;
+  margin: 0 auto 2rem;
+  text-align: center;
+  padding: 0.55rem 1rem;
+  border-top: 4px solid var(--rian-gold);
+  border-radius: 50% 50% 0 0 / 18px 18px 0 0;
+  background: linear-gradient(180deg, rgba(229, 169, 60, 0.2) 0%, transparent 100%);
+  color: var(--rian-gold);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.rian_seat_scroll {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+#rian_seat_grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 460px;
+  align-items: center;
+}
+
+.rian_seat_row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.rian_row_label {
+  width: 24px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--rian-text-secondary);
+}
+
+.rian_aisle_gap {
+  width: 22px;
+}
+
+.rian_seat_btn {
+  width: 34px;
+  height: 32px;
+  border-radius: 7px 7px 4px 4px;
+  border: 1px solid #354359;
+  background-color: var(--rian-seat-avail);
+  color: var(--rian-text-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.rian_seat_btn:hover:not(.rian_seat_occupied) {
+  border-color: var(--rian-gold);
+  transform: scale(1.06);
+}
+
+.rian_seat_btn.rian_seat_selected {
+  background-color: var(--rian-seat-selected);
+  color: #090c10;
+  border-color: #ffd074;
+}
+
+.rian_seat_btn.rian_seat_occupied {
+  background-color: var(--rian-seat-booked);
+  border-color: #5b2e35;
+  color: #7c4b53;
+  cursor: not-allowed;
+}
+
+.rian_seat_legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rian-border);
+  font-size: 0.82rem;
+  color: var(--rian-text-secondary);
+}
+
+.rian_legend_item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.rian_legend_box {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+.rian_summary_card {
+  background: var(--rian-bg-card);
+  border: 1px solid var(--rian-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  position: sticky;
+  top: 96px;
+}
+
+.rian_summary_row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--rian-text-secondary);
+}
+
+.rian_summary_row strong {
+  color: var(--rian-text-primary);
+}
+
+.rian_summary_total {
+  border-top: 1px solid var(--rian-border);
+  margin-top: 0.5rem;
+  padding-top: 0.85rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--rian-gold);
+}
+
+/* ==================== E-TICKET & PROMO CARDS ==================== */
+.rian_ticket_grid,
+.rian_promo_grid,
+.rian_info_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.rian_eticket {
+  background: var(--rian-bg-card);
+  border: 1px solid var(--rian-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.rian_eticket_head {
+  background: linear-gradient(90deg, #1b2434, #141b27);
+  padding: 1rem 1.25rem;
+  border-bottom: 1px dashed var(--rian-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rian_booking_code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--rian-gold);
+  letter-spacing: 1px;
+}
+
+.rian_eticket_body {
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+}
+
+.rian_eticket_meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+  margin-top: 0.85rem;
+  font-size: 0.84rem;
+}
+
+.rian_eticket_meta span {
+  display: block;
+  color: var(--rian-text-muted);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+}
+
+.rian_qr_box {
+  background: #ffffff;
+  padding: 0.55rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.rian_promo_card {
+  background: var(--rian-bg-card);
+  border: 1px solid var(--rian-border);
+  border-radius: 14px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rian_voucher_strip {
+  background: var(--rian-bg-elevated);
+  border: 1px dashed var(--rian-gold);
+  border-radius: 9px;
+  padding: 0.65rem 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rian_voucher_code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 800;
+  color: var(--rian-gold);
+  font-size: 0.95rem;
+}
+
+.rian_card_panel {
+  background: var(--rian-bg-card);
+  border: 1px solid var(--rian-border);
+  border-radius: 14px;
+  padding: 1.4rem;
+}
+
+/* ==================== ALERTS & TOAST ==================== */
+.rian_alert {
+  padding: 0.85rem 1rem;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  margin-top: 0.9rem;
+  display: none;
+}
+
+.rian_alert_success {
+  display: block;
+  background: var(--rian-teal-soft);
+  border: 1px solid rgba(24, 169, 153, 0.45);
+  color: #7ef2e4;
+}
+
+.rian_alert_error {
+  display: block;
+  background: var(--rian-danger-soft);
+  border: 1px solid rgba(224, 82, 82, 0.45);
+  color: #ff9c9c;
+}
+
+/* ==================== FOOTER ==================== */
+#rian_footer {
+  background-color: #05070a;
+  border-top: 1px solid var(--rian-border);
+  padding: 2.25rem 0 1.5rem;
+  margin-top: auto;
+}
+
+.rian_footer_grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 2rem;
+}
+
+.rian_footer_title {
+  color: var(--rian-text-primary);
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.rian_footer_list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.rian_footer_list a {
+  color: var(--rian-text-secondary);
+  text-decoration: none;
+  font-size: 0.86rem;
+}
+
+.rian_footer_list a:hover {
+  color: var(--rian-gold);
+}
+
+.rian_footer_bottom {
+  margin-top: 1.75rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid #151b26;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--rian-text-muted);
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+@media (max-width: 1024px) {
+  .rian_movie_grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .rian_spotlight_grid,
+  .rian_seat_layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rian_schedule_filter {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .rian_nav_toggle {
+    display: inline-flex;
+  }
+
+  .rian_menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rian-border);
+  }
+
+  .rian_menu.rian_open {
+    display: flex;
+  }
+
+  .rian_navbar {
+    flex-wrap: wrap;
+  }
+
+  .rian_feature_banner {
+    grid-template-columns: 1fr;
+  }
+
+  .rian_feature_poster {
+    max-width: 210px;
+  }
+
+  .rian_movie_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rian_ticket_grid,
+  .rian_promo_grid,
+  .rian_info_grid,
+  .rian_footer_grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .rian_movie_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rian_schedule_filter {
+    grid-template-columns: 1fr;
+  }
+
+  .rian_schedule_item {
+    grid-template-columns: 1fr;
+  }
+
+  .rian_eticket_body {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==================== IMAGE FOLDER POSTER & BANNER STYLING ==================== */
+.rian_poster_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rian_promo_banner_img {
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 0.85rem;
+  border: 1px solid var(--rian-border);
+  display: block;
+}
